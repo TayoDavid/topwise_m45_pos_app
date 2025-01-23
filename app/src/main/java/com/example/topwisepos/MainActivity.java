@@ -29,6 +29,7 @@ import com.example.topwisepos.emv.OnEmvProcessStateChange;
 import com.example.topwisepos.entity.TransData;
 import com.example.topwisepos.param.AppCombinationHelper;
 import com.example.topwisepos.utils.ExtensionsKt;
+import com.example.topwisepos.utils.LedColor;
 import com.google.gson.Gson;
 import com.topwise.cloudpos.aidl.emv.level2.EmvKernelConfig;
 import com.topwise.cloudpos.aidl.emv.level2.EmvTerminalInfo;
@@ -332,6 +333,7 @@ public class MainActivity extends FragmentActivity implements OnEmvProcessStateC
                 try {
                     Toast.makeText(MainActivity.this, "Receipt printed successfully", Toast.LENGTH_LONG).show();
                     EmvTransProcessHandler.beep();
+                    EmvTransProcessHandler.blinkLed(LedColor.GREEN);
                 } catch (RemoteException e) {
                     Toast.makeText(MainActivity.this, "Unable to make the beep sound", Toast.LENGTH_LONG).show();
                 }

@@ -110,7 +110,7 @@ public class EmvTransProcessHandler extends ETransProcessListenerImpl {
 
     public static void beep() throws RemoteException {
         AidlBuzzer buzzer = TWApplication.usdkManage.getBuzzer();
-        buzzer.beep(0, 1000);
+        buzzer.beep(0, 10000);
     }
 
     public static void blinkLed(LedColor color) throws RemoteException {
